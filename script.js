@@ -1,6 +1,76 @@
 // Interactions for the presentation style portfolio.
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const performanceToggle = document.querySelector('.performance-toggle');
+  const performanceHint = document.querySelector('#performance-hint');
+  let performanceMode = false;
+  try {
+    performanceMode = localStorage.getItem('performance-mode') === 'on';
+  } catch (error) {
+    console.warn(`Could not read the performance mode preference: ${error.message}`);
+  }
+  document.body.classList.toggle('performance-mode', performanceMode);
+  performanceToggle?.setAttribute('aria-pressed', String(performanceMode));
+  let performanceHintDismissed = false;
+  let performanceMonitorFrame = 0;
+  let performanceFrameCount = 0;
+  let performanceWindowStart = 0;
+  let lowPerformanceWindows = 0;
+  const updatePerformanceToggleLabel = () => {
+    const enabled = document.documentElement.lang === 'en';
+    const label = performanceMode
+      ? enabled ? 'Turn off performance mode' : 'Вимкнути режим продуктивності'
+      : enabled ? 'Turn on performance mode' : 'Увімкнути режим продуктивності';
+    performanceToggle?.setAttribute('aria-label', label);
+    performanceToggle?.setAttribute('title', label);
+  };
+  const updatePerformanceHintText = () => {
+    if (performanceHint) {
+      performanceHint.textContent = document.documentElement.lang === 'en'
+        ? 'Low FPS? Click here for a smoother, lighter mode.'
+        : 'Низький FPS? Натисни, щоб увімкнути легкий режим.';
+    }
+  };
+  const stopPerformanceMonitor = () => {
+    if (performanceMonitorFrame) window.cancelAnimationFrame(performanceMonitorFrame);
+    performanceMonitorFrame = 0;
+    performanceFrameCount = 0;
+    performanceWindowStart = 0;
+    lowPerformanceWindows = 0;
+  };
+  const measurePerformance = (timestamp) => {
+    performanceMonitorFrame = 0;
+    if (performanceMode || performanceHintDismissed || document.hidden) return;
+    performanceFrameCount += 1;
+    if (!performanceWindowStart) performanceWindowStart = timestamp;
+    const elapsed = timestamp - performanceWindowStart;
+    if (elapsed >= 1500) {
+      const framesPerSecond = performanceFrameCount * 1000 / elapsed;
+      lowPerformanceWindows = framesPerSecond < 30 ? lowPerformanceWindows + 1 : 0;
+      performanceFrameCount = 0;
+      performanceWindowStart = timestamp;
+      if (lowPerformanceWindows >= 2) {
+        performanceHint?.removeAttribute('hidden');
+        performanceHintDismissed = true;
+        return;
+      }
+    }
+    performanceMonitorFrame = window.requestAnimationFrame(measurePerformance);
+  };
+  const startPerformanceMonitor = () => {
+    if (performanceMode || performanceHintDismissed || document.hidden || performanceMonitorFrame) return;
+    performanceFrameCount = 0;
+    performanceWindowStart = 0;
+    lowPerformanceWindows = 0;
+    performanceMonitorFrame = window.requestAnimationFrame(measurePerformance);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopPerformanceMonitor();
+    else startPerformanceMonitor();
+  });
+  updatePerformanceToggleLabel();
+  updatePerformanceHintText();
+  startPerformanceMonitor();
   const festiveToggle = document.querySelector('.festive-toggle');
   const festiveSnow = document.querySelector('#festive-snow');
   let festiveEnabled = true;
@@ -42,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scene.prepend(decor);
   });
   const updateSnowParallax = () => {
+    if (performanceMode) return;
     const scrollY = window.scrollY || 0;
     festiveSnowLayers.forEach((layer) => {
       const depth = Number(layer.dataset.depth) || 0;
@@ -313,6 +384,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.querySelector('.language-toggle')?.setAttribute('aria-label', attributes.langButton);
     document.querySelector('.language-toggle')?.setAttribute('title', attributes.langTitle);
+    updatePerformanceToggleLabel();
+    updatePerformanceHintText();
     applyFestiveMode(festiveEnabled);
     if (languageToggle) {
       languageToggle.querySelector('.language-toggle-label').textContent = language === 'en' ? 'UA' : 'EN';
@@ -369,6 +442,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const stickerPageSize = 3;
   const lastStickerPageStart = () => Math.floor(Math.max(0, stickerSamples.length - 1) / stickerPageSize) * stickerPageSize;
   let renderedSpotifyTracks = [];
+  const playShopStickerPreview = (video, restart = false) => {
+    if (!video.isConnected || video.dataset.failed === 'true') return;
+    video.loop = !performanceMode;
+    if (performanceMode) {
+      video.preload = 'auto';
+      if (!restart && video.dataset.performancePreviewStarted === 'true') return;
+      video.dataset.performancePreviewStarted = 'true';
+    }
+    if (restart && video.ended) video.currentTime = 0;
+    video.play().catch((error) => {
+      if (video.isConnected && error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
+        console.warn(`Could not play sticker preview: ${error.message}`);
+      }
+    });
+  };
   const localizedText = (value) => {
     if (!value || typeof value.uk !== 'string' || typeof value.en !== 'string') {
       throw new Error('Invalid localized shop text');
@@ -437,31 +525,51 @@ document.addEventListener('DOMContentLoaded', () => {
       card.setAttribute('role', 'listitem');
       const preview = document.createElement('div');
       preview.className = 'shop-sticker-preview';
+      preview.setAttribute('role', 'button');
+      preview.tabIndex = 0;
+      const stickerTitle = localizedText(sticker.title);
+      preview.setAttribute('aria-label', currentLanguage === 'en'
+        ? `Play ${stickerTitle} sticker preview`
+        : `Відтворити прев’ю стікера «${stickerTitle}»`);
+      if (sticker.poster) {
+        const poster = document.createElement('img');
+        poster.src = sticker.poster;
+        poster.alt = '';
+        poster.loading = 'lazy';
+        poster.decoding = 'async';
+        preview.append(poster);
+      }
       if (sticker.preview) {
         const video = document.createElement('video');
         video.src = sticker.preview;
         video.muted = true;
-        video.loop = true;
+        video.loop = !performanceMode;
         video.playsInline = true;
-        video.preload = 'none';
+        video.preload = performanceMode ? 'metadata' : 'none';
         video.setAttribute('aria-hidden', 'true');
         video.addEventListener('playing', () => preview.classList.add('is-playing'));
-        if (!reduceMotion) {
-          if (!shopPreviewObserver) {
-            shopPreviewObserver = new IntersectionObserver((entries) => {
-              entries.forEach(({ target, isIntersecting }) => {
-                if (isIntersecting) target.play().catch((error) => {
-                  if (target.isConnected && target.dataset.failed !== 'true'
-                    && error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
-                    console.warn(`Could not play sticker preview: ${error.message}`);
-                  }
-                });
-                else target.pause();
-              });
-            }, { rootMargin: '80px 0px' });
-          }
-          shopPreviewObserver.observe(video);
+        video.addEventListener('ended', () => {
+          if (performanceMode) video.pause();
+        });
+        preview.addEventListener('pointerenter', () => playShopStickerPreview(video, true));
+        preview.addEventListener('click', () => playShopStickerPreview(video, true));
+        preview.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          playShopStickerPreview(video, true);
+        });
+        if (!shopPreviewObserver) {
+          shopPreviewObserver = new IntersectionObserver((entries) => {
+            entries.forEach(({ target, isIntersecting }) => {
+              if (!isIntersecting || reduceMotion && !performanceMode) {
+                target.pause();
+                return;
+              }
+              playShopStickerPreview(target);
+            });
+          }, { rootMargin: '80px 0px' });
         }
+        shopPreviewObserver.observe(video);
         video.addEventListener('error', () => {
           if (!video.isConnected) return;
           video.dataset.failed = 'true';
@@ -476,7 +584,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const meta = document.createElement('div');
       meta.className = 'shop-sticker-meta';
       const name = document.createElement('h4');
-      name.textContent = localizedText(sticker.title);
+      name.textContent = stickerTitle;
       const number = document.createElement('span');
       number.textContent = String(sampleIndex + 1).padStart(2, '0');
       meta.append(name, number);
@@ -671,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const startMusicCoverVideo = () => {
-    if (!musicScene || !musicFilm || !filmVisible || musicScene.dataset.coverKind !== 'video') return;
+    if (!musicScene || !musicFilm || performanceMode || !filmVisible || musicScene.dataset.coverKind !== 'video') return;
     if (!filmRequested) {
       filmRequested = true;
       musicFilm.src = musicScene.dataset.coverSource;
@@ -715,7 +823,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroAvatar.setAttribute('fetchpriority', 'high');
       heroAvatar.src = fallbackImage;
     }
-    if (reduceMotion || !heroAvatarVideo) return showStill();
+    if (reduceMotion || performanceMode || !heroAvatarVideo) return showStill();
     const avatarMovie = await fileExists('Images/avatar.webm');
     if (!avatarMovie) return showStill();
     await new Promise((resolve) => {
@@ -725,6 +833,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const timeout = window.setTimeout(fallback, 3600);
       heroAvatarVideo.addEventListener('loadeddata', () => {
         window.clearTimeout(timeout);
+        if (performanceMode) {
+          fallback();
+          return;
+        }
         heroArt?.classList.add('avatar-is-video');
         heroAvatarVideo.play().catch(fallback);
         finish();
@@ -745,13 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const portraitCoverQuery = window.matchMedia('(orientation: portrait)');
   const coverAssetsReady = shopDataReady.then(async () => {
     const covers = shopData?.musicCovers;
-    const findConfiguredCover = async (path, base, extensions) => {
-      if (path) {
-        const configured = await fileExists(path);
-        if (configured) return configured;
-      }
-      return findAsset(base, extensions);
-    };
+    const findConfiguredCover = (path, base, extensions) => path || findAsset(base, extensions);
     const [coverFallback, coverOne, coverTwo] = await Promise.all([
       findConfiguredCover(covers?.image, 'Images/cover', coverImageExtensions),
       findConfiguredCover(covers?.landscape, 'Images/cover1', coverExtensions),
@@ -762,7 +868,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (musicScene) musicScene.dataset.coverFallback = fallback;
     const applyCover = () => {
       const preferred = portraitCoverQuery.matches ? (coverTwo || coverOne) : (coverOne || coverTwo);
-      const selected = reduceMotion && preferred && /\.(mp4|webm)$/i.test(preferred) ? fallback : (preferred || fallback);
+      if (musicScene && preferred && /\.(mp4|webm)$/i.test(preferred)) {
+        musicScene.dataset.coverVideoSource = preferred;
+      } else if (musicScene) delete musicScene.dataset.coverVideoSource;
+      const selected = (reduceMotion || performanceMode) && preferred && /\.(mp4|webm)$/i.test(preferred) ? fallback : (preferred || fallback);
       if (!musicScene || !musicFilm) return;
       if (musicScene.dataset.coverPath === selected) return;
       musicScene.dataset.coverPath = selected;
@@ -1000,6 +1109,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const stickerObserver = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) {
+          if (performanceMode) {
+            target.pause();
+            return;
+          }
           if (!target.hasAttribute('src')) target.src = target.dataset.sticker;
           target.play().catch(() => {});
         } else {
@@ -1009,6 +1122,85 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { rootMargin: '160px 0px 160px 0px' });
     stickerClips.forEach((clip) => stickerObserver.observe(clip));
   }
+  const startHeroAvatarVideo = async () => {
+    if (!heroAvatarVideo || reduceMotion || performanceMode) return;
+    const avatarMovie = await fileExists('Images/avatar.webm');
+    if (!avatarMovie || performanceMode) return;
+    const showVideo = () => {
+      if (performanceMode) return;
+      heroArt?.classList.add('avatar-is-video');
+      heroAvatarVideo.play().catch((error) => {
+        heroArt?.classList.remove('avatar-is-video');
+        console.warn(`Could not play the hero animation: ${error.message}`);
+      });
+    };
+    if (heroAvatarVideo.hasAttribute('src')) {
+      if (heroAvatarVideo.readyState >= 2) showVideo();
+      else heroAvatarVideo.addEventListener('loadeddata', showVideo, { once: true });
+      return;
+    }
+    heroAvatarVideo.addEventListener('loadeddata', showVideo, { once: true });
+    heroAvatarVideo.addEventListener('error', () => {
+      console.warn('Could not load the hero animation.');
+    }, { once: true });
+    heroAvatarVideo.src = avatarMovie;
+    heroAvatarVideo.preload = 'auto';
+    heroAvatarVideo.load();
+  };
+  const setPerformanceMode = (enabled) => {
+    performanceMode = enabled;
+    document.body.classList.toggle('performance-mode', enabled);
+    performanceToggle?.setAttribute('aria-pressed', String(enabled));
+    updatePerformanceToggleLabel();
+    try {
+      localStorage.setItem('performance-mode', enabled ? 'on' : 'off');
+    } catch (error) {
+      console.warn(`Could not save the performance mode preference: ${error.message}`);
+    }
+    if (enabled) {
+      performanceHint?.setAttribute('hidden', '');
+      stopPerformanceMonitor();
+      document.querySelectorAll('video').forEach((video) => video.pause());
+      heroArt?.classList.remove('avatar-is-video');
+      musicScene?.classList.remove('video-ready');
+      if (musicFilm) {
+        musicFilm.removeAttribute('src');
+        musicFilm.load();
+      }
+      filmRequested = false;
+      document.querySelectorAll('.shop-sticker-preview video').forEach((video) => {
+        video.loop = false;
+        delete video.dataset.performancePreviewStarted;
+        const bounds = video.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) playShopStickerPreview(video);
+      });
+      return;
+    }
+    startPerformanceMonitor();
+    startHeroAvatarVideo();
+    document.querySelectorAll('.sticker-float[data-sticker]').forEach((clip) => {
+      const bounds = clip.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.sticker;
+      clip.play().catch(() => {});
+    });
+    document.querySelectorAll('.shop-sticker-preview video').forEach((video) => {
+      const bounds = video.getBoundingClientRect();
+      video.loop = true;
+      delete video.dataset.performancePreviewStarted;
+      if (bounds.bottom > 0 && bounds.top < window.innerHeight) playShopStickerPreview(video);
+    });
+    if (musicScene?.dataset.coverVideoSource) {
+      musicScene.dataset.coverKind = 'video';
+      musicScene.dataset.coverSource = musicScene.dataset.coverVideoSource;
+      if (filmVisible) startMusicCoverVideo();
+    }
+  };
+  performanceToggle?.addEventListener('click', () => {
+    performanceHintDismissed = true;
+    performanceHint?.setAttribute('hidden', '');
+    setPerformanceMode(!performanceMode);
+  });
 
   // Current Steam stats remain live from the existing JSON file.
   const steamGames = document.querySelector('#steam-games');

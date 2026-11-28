@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5.25" />
-  <script src="script.js?v=5.30" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5.31" />
+  <script src="script.js?v=5.34" defer></script>
   <link rel="icon" href="Icons/Card.png" />
 </head>
 <body class="is-loading">
@@ -71,7 +71,11 @@
     </nav>
     <div class="topbar-actions">
       <button class="festive-toggle" type="button" aria-label="Вимкнути новорічні ефекти" aria-pressed="true" title="Вимкнути новорічні ефекти"><span class="festive-toggle-icon" aria-hidden="true">❄</span></button>
-      <button class="language-toggle" type="button" aria-label="Switch language to English" title="Switch language to English"><span class="language-toggle-orbit" aria-hidden="true"></span><span class="language-toggle-label">EN</span></button>
+      <span class="performance-control">
+        <button class="performance-toggle" type="button" aria-label="Увімкнути режим продуктивності" aria-pressed="false" title="Увімкнути режим продуктивності"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9.5 1.5 3.8 8.3h3.8l-1.1 6.2 5.7-7.1H8.5z" /></svg></button>
+        <span class="performance-hint" id="performance-hint" role="status" aria-live="polite" hidden></span>
+      </span>
+      <button class="language-toggle" type="button" aria-label="Switch language to English" title="Switch language to English"><span class="language-toggle-label">EN</span></button>
       <a class="topbar-cta" href="#socials"><span>Знайти мене</span><span aria-hidden="true">↗</span></a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false"><span></span><span></span></button>

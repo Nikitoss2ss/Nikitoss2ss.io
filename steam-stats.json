@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T16:49:28.613Z",
+  "updatedAt": "2026-11-28T22:45:13.332Z",
   "games": [
     {
       "name": "Factorio",
@@ -32,14 +32,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg"
     },
     {
+      "name": "Wallpaper Engine",
+      "hours": 0.7,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
       "name": "Psst! Demo",
       "hours": 0.6,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5342980/capsule_231x87.jpg"
-    },
-    {
-      "name": "Wallpaper Engine",
-      "hours": 0.6,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {
       "name": "Soundpad Demo",

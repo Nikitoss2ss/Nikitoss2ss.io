@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T06:47:07.377Z",
+  "updatedAt": "2026-12-02T04:21:13.419Z",
   "games": [
     {
       "name": "Factorio",
@@ -12,29 +12,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
     },
     {
-      "name": "Carnal After Dark™ Demo",
-      "hours": 1.4,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4554680/capsule_231x87.jpg"
-    },
-    {
-      "name": "SteamVR",
-      "hours": 1.4,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
-    },
-    {
       "name": "One More Lawn Demo",
       "hours": 1.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5422930/capsule_231x87.jpg"
     },
     {
       "name": "VRChat",
-      "hours": 0.9,
+      "hours": 1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg"
-    },
-    {
-      "name": "Wallpaper Engine",
-      "hours": 0.7,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {
       "name": "Psst! Demo",
@@ -45,6 +30,16 @@
       "name": "Soundpad Demo",
       "hours": 0.6,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/632810/capsule_231x87.jpg"
+    },
+    {
+      "name": "Wallpaper Engine",
+      "hours": 0.4,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
+      "name": "PICO PARK:Classic Edition",
+      "hours": 0.2,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/461040/capsule_231x87.jpg"
     }
   ]
 }

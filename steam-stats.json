@@ -1,25 +1,20 @@
 {
-  "updatedAt": "2026-12-02T04:21:13.419Z",
+  "updatedAt": "2026-12-03T04:54:01.475Z",
   "games": [
     {
       "name": "Factorio",
-      "hours": 7.8,
+      "hours": 6.3,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/capsule_231x87.jpg"
     },
     {
       "name": "R.E.P.O.",
-      "hours": 3.4,
+      "hours": 3.7,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
     },
     {
       "name": "One More Lawn Demo",
       "hours": 1.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5422930/capsule_231x87.jpg"
-    },
-    {
-      "name": "VRChat",
-      "hours": 1,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg"
     },
     {
       "name": "Psst! Demo",
@@ -40,6 +35,16 @@
       "name": "PICO PARK:Classic Edition",
       "hours": 0.2,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/461040/capsule_231x87.jpg"
+    },
+    {
+      "name": "VRChat",
+      "hours": 0.1,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg"
+    },
+    {
+      "name": "SteamVR",
+      "hours": 0,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
     }
   ]
 }

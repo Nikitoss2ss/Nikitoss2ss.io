@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:43:04.268Z",
+  "updatedAt": "2026-12-04T22:28:11.265Z",
   "games": [
     {
       "name": "R.E.P.O.",
@@ -7,14 +7,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
     },
     {
-      "name": "Factorio",
-      "hours": 2.6,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/capsule_231x87.jpg"
-    },
-    {
       "name": "One More Lawn Demo",
       "hours": 1.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5422930/capsule_231x87.jpg"
+    },
+    {
+      "name": "Factorio",
+      "hours": 0.9,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/capsule_231x87.jpg"
     },
     {
       "name": "Psst! Demo",

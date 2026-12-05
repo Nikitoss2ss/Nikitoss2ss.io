@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:23:37.695Z",
+  "updatedAt": "2026-12-05T21:52:03.376Z",
   "games": [
     {
       "name": "R.E.P.O.",
@@ -7,14 +7,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
     },
     {
+      "name": "Factorio",
+      "hours": 1.6,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/capsule_231x87.jpg"
+    },
+    {
       "name": "One More Lawn Demo",
       "hours": 1.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5422930/capsule_231x87.jpg"
-    },
-    {
-      "name": "Factorio",
-      "hours": 0.9,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/capsule_231x87.jpg"
     },
     {
       "name": "Psst! Demo",
@@ -22,14 +22,19 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5342980/capsule_231x87.jpg"
     },
     {
-      "name": "Wallpaper Engine",
-      "hours": 0.6,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
-    },
-    {
       "name": "Soundpad Demo",
       "hours": 0.6,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/632810/capsule_231x87.jpg"
+    },
+    {
+      "name": "Wallpaper Engine",
+      "hours": 0.5,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
+      "name": "Phasmophobia",
+      "hours": 0.3,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/739630/capsule_231x87.jpg"
     },
     {
       "name": "PICO PARK:Classic Edition",
@@ -37,14 +42,9 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/461040/capsule_231x87.jpg"
     },
     {
-      "name": "VRChat",
-      "hours": 0.1,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg"
-    },
-    {
-      "name": "SteamVR",
-      "hours": 0,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
+      "name": "Geometry Dash",
+      "hours": 0.2,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/322170/capsule_231x87.jpg"
     }
   ]
 }

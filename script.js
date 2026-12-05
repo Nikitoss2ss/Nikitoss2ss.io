@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const updatePerformanceHintText = () => {
     if (performanceHint) {
       performanceHint.textContent = document.documentElement.lang === 'en'
-        ? 'Low FPS? Tap to dismiss. Use the lightning button for light mode.'
-        : 'Низький FPS? Натисни сюди, щоб сховати повідомлення. Швидкий режим — на кнопці.';
+        ? 'Low FPS? Use the lightning button for light mode.'
+        : 'Низький FPS? Ввімкни режим продуктивності.';
     }
   };
   const dismissPerformanceHint = () => {

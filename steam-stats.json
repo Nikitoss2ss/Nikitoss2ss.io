@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T22:28:11.265Z",
+  "updatedAt": "2026-12-05T04:16:47.171Z",
   "games": [
     {
       "name": "R.E.P.O.",
@@ -22,14 +22,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5342980/capsule_231x87.jpg"
     },
     {
+      "name": "Wallpaper Engine",
+      "hours": 0.6,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
       "name": "Soundpad Demo",
       "hours": 0.6,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/632810/capsule_231x87.jpg"
-    },
-    {
-      "name": "Wallpaper Engine",
-      "hours": 0.3,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {
       "name": "PICO PARK:Classic Edition",

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.classList.toggle('performance-mode', performanceMode);
   performanceToggle?.setAttribute('aria-pressed', String(performanceMode));
   let performanceHintDismissed = false;
+  let performanceHintTimer = 0;
   let performanceMonitorFrame = 0;
   let performanceFrameCount = 0;
   let performanceWindowStart = 0;
@@ -27,10 +28,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const updatePerformanceHintText = () => {
     if (performanceHint) {
       performanceHint.textContent = document.documentElement.lang === 'en'
-        ? 'Low FPS? Click here for a smoother, lighter mode.'
-        : 'Низький FPS? Натисни, щоб увімкнути легкий режим.';
+        ? 'Low FPS? Tap to dismiss. Use the lightning button for light mode.'
+        : 'Низький FPS? Натисни сюди, щоб сховати повідомлення. Швидкий режим — на кнопці.';
     }
   };
+  const dismissPerformanceHint = () => {
+    if (performanceHintTimer) window.clearTimeout(performanceHintTimer);
+    performanceHintTimer = 0;
+    performanceHintDismissed = true;
+    performanceHint?.setAttribute('hidden', '');
+  };
+  const showPerformanceHint = () => {
+    if (!performanceHint || performanceHintDismissed) return;
+    updatePerformanceHintText();
+    performanceHint.removeAttribute('hidden');
+    if (performanceHintTimer) window.clearTimeout(performanceHintTimer);
+    performanceHintTimer = window.setTimeout(dismissPerformanceHint, 10000);
+  };
+  performanceHint?.setAttribute('role', 'button');
+  performanceHint?.setAttribute('tabindex', '0');
+  performanceHint?.addEventListener('click', dismissPerformanceHint);
+  performanceHint?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      dismissPerformanceHint();
+    }
+  });
   const stopPerformanceMonitor = () => {
     if (performanceMonitorFrame) window.cancelAnimationFrame(performanceMonitorFrame);
     performanceMonitorFrame = 0;
@@ -50,8 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
       performanceFrameCount = 0;
       performanceWindowStart = timestamp;
       if (lowPerformanceWindows >= 2) {
-        performanceHint?.removeAttribute('hidden');
-        performanceHintDismissed = true;
+        showPerformanceHint();
         return;
       }
     }
@@ -73,6 +95,18 @@ document.addEventListener('DOMContentLoaded', () => {
   startPerformanceMonitor();
   const festiveToggle = document.querySelector('.festive-toggle');
   const festiveSnow = document.querySelector('#festive-snow');
+  const isHolidaySeason = (date = new Date()) => {
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    return month === 12 && day >= 1
+      || month === 1
+      || month === 2 && day <= 1;
+  };
+  let holidaySeason = isHolidaySeason();
+  document.body.classList.toggle('festive-season-off', !holidaySeason);
+  document.querySelector('.festive-garland')?.toggleAttribute('hidden', !holidaySeason);
+  festiveSnow?.toggleAttribute('hidden', !holidaySeason);
+  festiveToggle?.toggleAttribute('hidden', !holidaySeason);
   let festiveEnabled = true;
   try {
     festiveEnabled = localStorage.getItem('festive-mode') !== 'off';
@@ -80,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.warn(`Could not read the festive mode preference: ${error.message}`);
   }
   const festiveSnowLayers = [...(festiveSnow?.querySelectorAll('.festive-snow-layer') || [])];
+  const generateFestiveSnow = () => {
   if (festiveSnowLayers.some((layer) => layer.childElementCount === 0)) {
     festiveSnowLayers.forEach((layer, layerIndex) => {
       const flakeCount = reduceMotion ? 8 : [34, 24, 16][layerIndex];
@@ -99,6 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  };
+  const generateSceneDecor = () => {
   document.querySelectorAll('main > .scene').forEach((scene, sceneIndex) => {
     if (scene.querySelector('.festive-scene-decor')) return;
     const decor = document.createElement('div');
@@ -111,6 +148,11 @@ document.addEventListener('DOMContentLoaded', () => {
     decor.style.setProperty('--scene-ornament-y-alt', `${20 + (sceneIndex * 23) % 64}%`);
     scene.prepend(decor);
   });
+  };
+  if (holidaySeason) {
+    generateFestiveSnow();
+    generateSceneDecor();
+  }
   const updateSnowParallax = () => {
     if (performanceMode) return;
     const scrollY = window.scrollY || 0;
@@ -122,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateSnowParallax();
   const applyFestiveMode = (enabled) => {
     festiveEnabled = enabled;
-    document.body.classList.toggle('festive-off', !enabled);
+    document.body.classList.toggle('festive-off', !holidaySeason || !enabled);
     festiveToggle?.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     const uk = document.documentElement.lang === 'uk';
     const label = enabled
@@ -131,8 +173,24 @@ document.addEventListener('DOMContentLoaded', () => {
     festiveToggle?.setAttribute('aria-label', label);
     festiveToggle?.setAttribute('title', label);
   };
+  const syncHolidaySeason = () => {
+    const nextHolidaySeason = isHolidaySeason();
+    if (nextHolidaySeason === holidaySeason) return;
+    holidaySeason = nextHolidaySeason;
+    document.body.classList.toggle('festive-season-off', !holidaySeason);
+    document.querySelector('.festive-garland')?.toggleAttribute('hidden', !holidaySeason);
+    festiveSnow?.toggleAttribute('hidden', !holidaySeason);
+    festiveToggle?.toggleAttribute('hidden', !holidaySeason);
+    if (holidaySeason) {
+      generateFestiveSnow();
+      generateSceneDecor();
+    }
+    applyFestiveMode(festiveEnabled);
+  };
   applyFestiveMode(festiveEnabled);
+  window.setInterval(syncHolidaySeason, 60 * 1000);
   festiveToggle?.addEventListener('click', () => {
+    if (!holidaySeason) return;
     const enabled = !festiveEnabled;
     applyFestiveMode(enabled);
     try {
@@ -198,6 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
       socials: 'Соцмережі',
       shop: 'Крамничка',
       thanks: 'Подяка',
+      support: 'Підтримати автора',
       backToTop: 'Повернутися нагору',
       imageViewer: 'Перегляд зображення',
       close: 'Закрити',
@@ -220,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
       socials: 'Socials',
       shop: 'Shop',
       thanks: 'Thanks',
+      support: 'Support the author',
       backToTop: 'Back to top',
       imageViewer: 'Image viewer',
       close: 'Close',
@@ -342,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.main-nav')?.setAttribute('aria-label', attributes.pageNavigation);
     document.querySelector('.menu-toggle')?.setAttribute('aria-label', document.querySelector('.menu-toggle')?.getAttribute('aria-expanded') === 'true' ? attributes.menuClose : attributes.menuOpen);
     document.querySelector('.chapter-rail')?.setAttribute('aria-label', attributes.pageSections);
-    const railLabels = [attributes.home, attributes.about, attributes.characters, attributes.game, attributes.steam, 'Music', attributes.socials, attributes.shop, attributes.thanks];
+    const railLabels = [attributes.home, attributes.about, attributes.characters, attributes.game, attributes.steam, 'Music', attributes.socials, attributes.shop, attributes.thanks, attributes.support];
     document.querySelectorAll('.chapter-rail a').forEach((link, index) => link.setAttribute('aria-label', railLabels[index]));
     document.querySelector('#hero-title')?.setAttribute('aria-label', attributes.hero);
     document.querySelector('.wordmark')?.setAttribute('aria-label', attributes.wordmark);
@@ -1197,8 +1257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   performanceToggle?.addEventListener('click', () => {
-    performanceHintDismissed = true;
-    performanceHint?.setAttribute('hidden', '');
+    dismissPerformanceHint();
     setPerformanceMode(!performanceMode);
   });
 

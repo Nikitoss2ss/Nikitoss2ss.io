@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T13:09:33.732Z",
+  "updatedAt": "2026-12-08T02:56:25.878Z",
   "games": [
     {
       "name": "R.E.P.O.",
@@ -17,11 +17,6 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5422930/capsule_231x87.jpg"
     },
     {
-      "name": "Psst! Demo",
-      "hours": 0.6,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5342980/capsule_231x87.jpg"
-    },
-    {
       "name": "Soundpad Demo",
       "hours": 0.6,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/632810/capsule_231x87.jpg"
@@ -30,6 +25,11 @@
       "name": "Wallpaper Engine",
       "hours": 0.5,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
+      "name": "Psst! Demo",
+      "hours": 0.3,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5342980/capsule_231x87.jpg"
     },
     {
       "name": "Phasmophobia",

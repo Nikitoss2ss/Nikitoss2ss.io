@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-09T12:42:11.806Z",
+  "updatedAt": "2026-12-10T04:05:52.756Z",
   "games": [
     {
       "name": "R.E.P.O.",
-      "hours": 5.3,
+      "hours": 4.3,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
     },
     {
@@ -45,6 +45,11 @@
       "name": "VRChat",
       "hours": 0.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/438100/capsule_231x87.jpg"
+    },
+    {
+      "name": "Drag'n Wash",
+      "hours": 0.1,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4739660/capsule_231x87.jpg"
     }
   ]
 }

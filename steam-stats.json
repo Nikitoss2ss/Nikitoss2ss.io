@@ -1,15 +1,10 @@
 {
-  "updatedAt": "2026-12-11T10:10:32.032Z",
+  "updatedAt": "2026-12-12T03:18:29.214Z",
   "games": [
     {
       "name": "R.E.P.O.",
-      "hours": 4,
+      "hours": 2.6,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
-    },
-    {
-      "name": "One More Lawn Demo",
-      "hours": 1.1,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5422930/capsule_231x87.jpg"
     },
     {
       "name": "Factorio",
@@ -20,11 +15,6 @@
       "name": "Wallpaper Engine",
       "hours": 0.5,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
-    },
-    {
-      "name": "Psst! Demo",
-      "hours": 0.3,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/5342980/capsule_231x87.jpg"
     },
     {
       "name": "Phasmophobia",
@@ -45,11 +35,6 @@
       "name": "Drag'n Wash",
       "hours": 0.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4739660/capsule_231x87.jpg"
-    },
-    {
-      "name": "Soundpad Demo",
-      "hours": 0.1,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/632810/capsule_231x87.jpg"
     }
   ]
 }

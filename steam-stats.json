@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:43:40.613Z",
+  "updatedAt": "2026-12-17T12:54:21.049Z",
   "games": [
     {
       "name": "R.E.P.O.",
@@ -10,6 +10,11 @@
       "name": "SteamVR",
       "hours": 2.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
+    },
+    {
+      "name": "Portal 2",
+      "hours": 1.2,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_231x87.jpg"
     },
     {
       "name": "Factorio",

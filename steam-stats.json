@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T19:43:38.169Z",
+  "updatedAt": "2026-12-18T23:39:11.410Z",
   "games": [
     {
       "name": "SteamVR",
@@ -17,14 +17,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/capsule_231x87.jpg"
     },
     {
-      "name": "Wallpaper Engine",
-      "hours": 0.6,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
-    },
-    {
       "name": "Phasmophobia",
       "hours": 0.3,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/739630/capsule_231x87.jpg"
+    },
+    {
+      "name": "Wallpaper Engine",
+      "hours": 0.3,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {
       "name": "Drag'n Wash",

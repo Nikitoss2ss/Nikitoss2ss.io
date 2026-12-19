@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:47:46.090Z",
+  "updatedAt": "2026-12-19T22:58:37.704Z",
   "games": [
     {
       "name": "SteamVR",
@@ -12,24 +12,14 @@
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_231x87.jpg"
     },
     {
-      "name": "Phasmophobia",
-      "hours": 0.3,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/739630/capsule_231x87.jpg"
-    },
-    {
-      "name": "Drag'n Wash",
-      "hours": 0.2,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4739660/capsule_231x87.jpg"
-    },
-    {
-      "name": "Geometry Dash",
-      "hours": 0.2,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/322170/capsule_231x87.jpg"
-    },
-    {
       "name": "Wallpaper Engine",
       "hours": 0.2,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
+      "name": "Drag'n Wash",
+      "hours": 0.1,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4739660/capsule_231x87.jpg"
     },
     {
       "name": "Factorio",

@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-19T10:43:03.083Z",
+  "updatedAt": "2026-12-19T15:52:13.777Z",
   "games": [
     {
       "name": "SteamVR",
-      "hours": 2.1,
+      "hours": 2.2,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
     },
     {

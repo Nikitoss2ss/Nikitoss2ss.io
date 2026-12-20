@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:28:00.147Z",
+  "updatedAt": "2026-12-20T19:16:37.500Z",
   "games": [
     {
       "name": "SteamVR",
@@ -13,7 +13,7 @@
     },
     {
       "name": "Wallpaper Engine",
-      "hours": 0.2,
+      "hours": 0.4,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {

@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-22T21:55:14.090Z",
+  "updatedAt": "2026-12-23T02:15:48.663Z",
   "games": [
+    {
+      "name": "R.E.P.O.",
+      "hours": 2.4,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
+    },
     {
       "name": "SteamVR",
       "hours": 2.2,
@@ -10,11 +15,6 @@
       "name": "Portal 2",
       "hours": 1.2,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_231x87.jpg"
-    },
-    {
-      "name": "R.E.P.O.",
-      "hours": 1,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
     },
     {
       "name": "Wallpaper Engine",

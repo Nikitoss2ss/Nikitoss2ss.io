@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:18:14.249Z",
+  "updatedAt": "2026-12-26T20:49:33.341Z",
   "games": [
     {
       "name": "R.E.P.O.",
@@ -18,7 +18,7 @@
     },
     {
       "name": "Wallpaper Engine",
-      "hours": 0.5,
+      "hours": 1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {

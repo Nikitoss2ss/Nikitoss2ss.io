@@ -10,7 +10,13 @@
     },
     "image": "Images/s1.png",
     "priceUah": 250,
-    "stock": 1
+    "stock": 1,
+    "reviews": [
+      {
+        "voter": "13d1b47f152f657b7cfd21b89e7ab6076d54e3dfbb0f9d04ccdcdb5687b2df15",
+        "rating": 10
+      }
+    ]
   },
   "stickerPriceUsd": 6,
   "gifAddonUsd": 2.0,

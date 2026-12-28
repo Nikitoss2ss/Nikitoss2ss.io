@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const updatePerformanceHintText = () => {
     if (performanceHint) {
       performanceHint.textContent = document.documentElement.lang === 'en'
-        ? 'Low FPS? Use the lightning button for light mode.'
-        : 'Низький FPS? Ввімкни режим продуктивності.';
+        ? 'Low FPS? Tap to dismiss. Use the lightning button for light mode.'
+        : 'Низький FPS? Натисни сюди, щоб сховати повідомлення. Швидкий режим — на кнопці.';
     }
   };
   const dismissPerformanceHint = () => {
@@ -687,6 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const shopLanguage = currentLanguage;
     const figure = shopData.figure;
+    const reviews = figure.reviews || [];
     document.querySelector('#shop-figure-image').src = figure.image;
     document.querySelector('#shop-figure-image').alt = localizedText(figure.name);
     document.querySelector('#shop-figure-name').textContent = localizedText(figure.name);
@@ -697,6 +698,36 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#shop-figure-stock').textContent = figure.stock === null
       ? shopLanguage === 'en' ? 'Stock: to be confirmed' : 'На складі: кількість уточнюється'
       : shopLanguage === 'en' ? `In stock: ${figure.stock}` : `На складі: ${figure.stock} шт.`;
+    const rating = reviews.length
+      ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length / 2
+      : 0;
+    const ratingContainer = document.querySelector('#figure-rating');
+    ratingContainer.replaceChildren();
+    const stars = document.createElement('span');
+    stars.className = 'figure-rating-stars';
+    stars.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 5; index += 1) {
+      const star = document.createElement('span');
+      const fill = Math.max(0, Math.min(100, (rating - index) * 100));
+      star.textContent = '★';
+      star.style.backgroundImage = `linear-gradient(90deg, var(--orange) ${fill}%, rgba(255,255,255,.2) ${fill}%)`;
+      stars.append(star);
+    }
+    const ratingText = document.createElement('span');
+    ratingText.className = 'figure-rating-text';
+    const reviewCount = reviews.length;
+    const reviewLabel = shopLanguage === 'en'
+      ? reviewCount === 1 ? 'review' : 'reviews'
+      : reviewCount % 10 === 1 && reviewCount % 100 !== 11
+        ? 'відгук'
+        : reviewCount % 10 >= 2 && reviewCount % 10 <= 4
+          && (reviewCount % 100 < 12 || reviewCount % 100 > 14)
+          ? 'відгуки'
+          : 'відгуків';
+    ratingText.textContent = reviewCount
+      ? `${rating.toFixed(1)} / 5 · (${reviewCount} ${reviewLabel})`
+      : shopLanguage === 'en' ? 'No reviews yet (0 reviews)' : 'Ще немає оцінок (0 відгуків)';
+    ratingContainer.append(stars, ratingText);
     document.querySelector('#shop-sticker-price').textContent = formatDollars(shopData.stickerPriceUsd);
     document.querySelector('#shop-gif-price').textContent = `+${formatDollars(shopData.gifAddonUsd)}`;
     renderSpotifyTracks(shopData.spotifyTracks || defaultSpotifyTracks);
@@ -751,9 +782,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch('shop-data.json', { cache: 'no-store' });
       if (!response.ok) throw new Error(`Shop data unavailable (${response.status})`);
       const data = await response.json();
+      const reviews = data.figure?.reviews === undefined ? [] : data.figure.reviews;
       if (!data.figure || typeof data.figure.image !== 'string'
         || !Number.isFinite(data.figure.priceUah) || data.figure.priceUah < 0
         || !(data.figure.stock === null || Number.isInteger(data.figure.stock) && data.figure.stock >= 0)
+        || !Array.isArray(reviews)
+        || reviews.some((review) => !review || typeof review.voter !== 'string'
+          || !/^[a-f0-9]{64}$/.test(review.voter)
+          || !Number.isInteger(review.rating) || review.rating < 1 || review.rating > 10)
+        || new Set(reviews.map((review) => review.voter)).size !== reviews.length
         || !Number.isFinite(data.stickerPriceUsd) || data.stickerPriceUsd < 0
         || !Number.isFinite(data.gifAddonUsd) || data.gifAddonUsd < 0
         || !Array.isArray(data.occupiedSlots) || data.occupiedSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > 4)

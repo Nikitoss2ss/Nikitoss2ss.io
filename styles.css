@@ -373,6 +373,10 @@ main { position: relative; }
 .shop-merch::after { position: absolute; right: -55px; bottom: -155px; width: 360px; aspect-ratio: 1; border: 1px solid rgba(255,156,61,.11); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,156,61,.018),0 0 0 58px rgba(255,156,61,.014); content: ""; pointer-events: none; }
 .shop-merch .shop-section-heading { position: relative; z-index: 1; margin-bottom: 0; }
 .shop-figure { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(260px,1.05fr) minmax(0,.95fr); align-items: center; gap: clamp(24px,5vw,70px); }
+.figure-rating { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #c5bdb4; font-size: 12px; }
+.figure-rating-stars { display: inline-flex; gap: 2px; font-size: 20px; line-height: 1; }
+.figure-rating-stars span { color: transparent; background-clip: text; -webkit-background-clip: text; }
+.figure-rating-text { letter-spacing: .02em; }
 .shop-figure-art { position: relative; display: grid; min-height: clamp(310px,38vw,460px); place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: radial-gradient(ellipse at 50% 62%,rgba(245,92,49,.23),transparent 52%),radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.055),transparent 65%),#0d0b0a; }
 .shop-figure-art::before { position: absolute; inset: 8%; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; content: ""; transform: scaleY(.78); }
 .shop-figure-art img { position: relative; z-index: 1; width: 90%; height: clamp(290px,35vw,430px); object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); transition: transform .55s cubic-bezier(.2,1.3,.35,1),filter .55s ease; }

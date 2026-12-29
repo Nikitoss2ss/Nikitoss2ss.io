@@ -1,15 +1,10 @@
 {
-  "updatedAt": "2026-12-29T08:16:29.412Z",
+  "updatedAt": "2026-12-29T16:32:47.883Z",
   "games": [
     {
       "name": "R.E.P.O.",
       "hours": 2.4,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
-    },
-    {
-      "name": "SteamVR",
-      "hours": 2.2,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
     },
     {
       "name": "Portal 2",
@@ -20,6 +15,11 @@
       "name": "Wallpaper Engine",
       "hours": 0.9,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
+    },
+    {
+      "name": "SteamVR",
+      "hours": 0.6,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
     },
     {
       "name": "Drag'n Wash",

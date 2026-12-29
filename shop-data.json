@@ -150,5 +150,12 @@
       "poster": "Stickers/previews/thinking.png"
     }
   ],
-  "otherStickers": []
+  "otherStickers": [
+    {
+      "title": { "uk": "Скуба", "en": "Scuba" },
+      "fursona": "White",
+      "preview": "Stickers/others/scuba.webm",
+      "poster": "Stickers/previews/scuba.png"
+    }
+  ]
 }

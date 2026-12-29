@@ -32,9 +32,7 @@
   },
   "stickerPriceUsd": 6,
   "gifAddonUsd": 2.0,
-  "occupiedSlots": [
-    1
-  ],
+  "occupiedSlots": [],
   "spotifyTracks": [
     "67WrkCn7bxabMxuutqYdVD",
     "46T3bl93hAhSwOz7nlLRSx",
@@ -152,7 +150,10 @@
   ],
   "otherStickers": [
     {
-      "title": { "uk": "Скуба", "en": "Scuba" },
+      "title": {
+        "uk": "Скуба",
+        "en": "Scuba"
+      },
       "fursona": "White",
       "preview": "Stickers/others/scuba.webm",
       "poster": "Stickers/previews/scuba.png"

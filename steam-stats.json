@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-30T11:48:46.747Z",
+  "updatedAt": "2026-12-30T19:27:04.608Z",
   "games": [
+    {
+      "name": "The Tiny Bang Story",
+      "hours": 5.3,
+      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/96000/capsule_231x87.jpg"
+    },
     {
       "name": "R.E.P.O.",
       "hours": 2.4,
@@ -13,18 +18,13 @@
     },
     {
       "name": "Wallpaper Engine",
-      "hours": 0.9,
+      "hours": 0.8,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/capsule_231x87.jpg"
     },
     {
       "name": "SteamVR",
       "hours": 0.1,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/250820/capsule_231x87.jpg"
-    },
-    {
-      "name": "Drag'n Wash",
-      "hours": 0.1,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/4739660/capsule_231x87.jpg"
     },
     {
       "name": "Factorio",

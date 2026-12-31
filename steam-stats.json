@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:59:52.074Z",
+  "updatedAt": "2026-12-31T07:55:02.440Z",
   "games": [
     {
       "name": "The Tiny Bang Story",
@@ -10,11 +10,6 @@
       "name": "R.E.P.O.",
       "hours": 2.4,
       "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/3241660/capsule_231x87.jpg"
-    },
-    {
-      "name": "Portal 2",
-      "hours": 1.2,
-      "image": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_231x87.jpg"
     },
     {
       "name": "Wallpaper Engine",
